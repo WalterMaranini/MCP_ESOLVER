@@ -34,34 +34,139 @@ I file si possono modificare a mano e vengono riletti a ogni chiamata.
   `ESOLVER_BASE_URL/swagger/docs/1.0` (oppure da `ESOLVER_SWAGGER_URL`), in background. La versione
   precedente resta in `esolver_swagger.prev.json`; se il download fallisce resta in uso quella locale.
 - `.env.example`: la configurazione
+- `programmi/`: i programmi salvati con `salva_programma`
+- `esempi/`: richieste collaudate restituite da `descrivi_servizio` nel campo `esempi`
+- `dati/`: file di input letti dai programmi (nel codice: `os.environ["ESOLVER_CARTELLA_DATI"]`)
+- `certs/`: certificati radice aggiuntivi per l'immagine Docker
+- `Dockerfile.runner`: l'immagine per eseguire il codice isolato in un container (facoltativa)
 
 ## Installazione
 
+### 1. Prerequisiti
+
+- **Python 3.10 o superiore** (consigliato 3.12/3.13). Su Windows, durante l'installazione spunta
+  "Add python.exe to PATH". Verifica con `python --version`.
+- **Git**, per scaricare il progetto.
+- Un **utente ESOLVER** abilitato ai servizi REST (servizio Token) e l'indirizzo dei servizi REST
+  della tua installazione.
+- Facoltativo: **Docker Desktop**, se vuoi eseguire il codice in un container isolato
+  (vedi [Sicurezza](#sicurezza-leggere-prima-di-metterlo-in-produzione)).
+
+### 2. Scarica il progetto
+
 ```bash
-python -m venv .venv
-.venv\Scripts\activate          # Windows   (Linux/macOS: source .venv/bin/activate)
-pip install -r requirements.txt
-copy .env.example .env          # poi compila ESOLVER_BASE_URL, ESOLVER_USER, ESOLVER_PASSWORD
+git clone https://github.com/WalterMaranini/MCP_ESOLVER.git
+cd MCP_ESOLVER
 ```
 
-Funziona con Python 3.10+ e con la libreria `mcp` sia 1.x sia 2.x.
+Negli esempi seguenti si assume che il progetto sia in `C:\MCP_ESOLVER`: sostituisci il percorso
+con quello reale.
+
+### 3. Crea l'ambiente virtuale e installa le dipendenze
+
+Windows (PowerShell):
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+Linux/macOS:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Se PowerShell blocca `Activate.ps1`, esegui una volta
+`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, oppure salta l'attivazione e usa direttamente
+`.venv\Scripts\python.exe -m pip install -r requirements.txt`.
+
+Funziona con la libreria `mcp` sia 1.x sia 2.x.
+
+### 4. Configura il file `.env`
+
+```powershell
+copy .env.example .env      # Linux/macOS: cp .env.example .env
+```
+
+Apri `.env` e compila almeno:
+
+| Variabile | Cosa mettere |
+|---|---|
+| `ESOLVER_BASE_URL` | Indirizzo dei servizi REST, senza `/swagger` (es. `https://serviziesolver.miodominio.it`) |
+| `ESOLVER_APP_ID` | `Sistemi`, oppure la ApiKey fornita dal SIR |
+| `ESOLVER_USER` | Utente del servizio Token |
+| `ESOLVER_PASSWORD` | Password in chiaro, oppure `ESOLVER_PASSWORD_SHA256` con l'hash SHA-256 |
+| `ESOLVER_GRUPPO` | Gruppo predefinito (es. `WM`); `ESOLVER_GRUPPO_PWD` se il gruppo ha una password |
+
+Consigliate:
+
+- `ESOLVER_CARTELLA_LAVORO`: cartella dove conservare i file prodotti (grafici, Excel, PDF),
+  es. `C:\MCP_ESOLVER\output`. Se resta vuota, i file vengono cancellati a fine esecuzione.
+- `ESOLVER_SOLA_LETTURA=1` per le prime prove: blocca Crea/Aggiorna/Elimina.
+
+Le altre variabili sono descritte nei commenti di `.env.example`. Il file `.env` contiene le
+credenziali: è escluso da git (`.gitignore`) e **non va mai condiviso o committato**.
+
+**Reti aziendali con ispezione TLS** (es. Akamai, Zscaler): se le chiamate falliscono con
+`SSL: CERTIFICATE_VERIFY_FAILED`, esporta il certificato radice del proxy in formato PEM e imposta
+`ESOLVER_CA_BUNDLE=C:\percorso\ca.pem`. Per Docker, copia lo stesso certificato in `certs/*.crt`
+prima della build.
+
+### 5. Verifica che il server parta
+
+```powershell
+.venv\Scripts\python.exe esolver_mcp_server.py
+```
+
+Il server in modalità stdio resta in attesa senza stampare nulla: se non compaiono errori la
+configurazione è stata letta. Interrompi con `Ctrl+C`. Se manca `ESOLVER_BASE_URL` compare
+`ATTENZIONE: ESOLVER_BASE_URL non impostato`: controlla che `.env` sia nella cartella del server.
+
+### 6. Collega il server a Claude
+
+Vedi la sezione seguente (stdio sul tuo PC) oppure [Uso come connettore remoto](#uso-come-connettore-remoto-http).
+Dopo averlo collegato, prova a chiedere a Claude: *"elenca i gruppi ESOLVER disponibili"*. Se la
+risposta arriva, credenziali e indirizzo sono corretti.
 
 ## Uso con Claude Desktop o Claude Code (stdio, sul tuo PC)
 
-In `claude_desktop_config.json`:
+**Claude Code**, dalla cartella del progetto:
+
+```powershell
+claude mcp add esolver-python -- C:\MCP_ESOLVER\.venv\Scripts\python.exe C:\MCP_ESOLVER\esolver_mcp_server.py
+```
+
+Aggiungi `--scope user` per averlo disponibile in tutti i progetti. Controlla con `claude mcp list`.
+
+**Claude Desktop**: apri *Impostazioni → Sviluppatore → Modifica configurazione* e aggiungi a
+`claude_desktop_config.json`:
 
 ```json
 {
   "mcpServers": {
     "esolver-python": {
-      "command": "C:\\esolver-mcp\\.venv\\Scripts\\python.exe",
-      "args": ["C:\\esolver-mcp\\esolver_mcp_server.py"]
+      "command": "C:\\MCP_ESOLVER\\.venv\\Scripts\\python.exe",
+      "args": ["C:\\MCP_ESOLVER\\esolver_mcp_server.py"]
     }
   }
 }
 ```
 
-Con Claude Code: `claude mcp add esolver-python -- C:\esolver-mcp\.venv\Scripts\python.exe C:\esolver-mcp\esolver_mcp_server.py`
+Poi chiudi e riapri Claude Desktop. Il file `.env` viene letto dalla cartella del server; per usarne
+un altro imposta `ESOLVER_ENV_FILE` con il percorso completo.
+
+### Aggiornare
+
+```powershell
+git pull
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+poi riavvia Claude (o il server HTTP). Il tuo `.env` non viene toccato.
 
 ## Uso come connettore remoto (HTTP)
 
