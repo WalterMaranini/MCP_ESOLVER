@@ -1,0 +1,4 @@
+mcp>=1.10
+requests>=2.31
+uvicorn>=0.30
+matplotlib>=3.8

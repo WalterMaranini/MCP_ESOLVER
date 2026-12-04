@@ -1,0 +1,34 @@
+{
+  "descrizione": "Crea ordini di vendita di prova con clienti, articoli, quantità e prezzi variabili.",
+  "parametri": {
+    "clienti": [
+      90085260,
+      90085261,
+      90085262,
+      90085263,
+      90085264,
+      90085265,
+      90085266
+    ],
+    "articoli": [
+      "MCP_001",
+      "MCP_002",
+      "MCP_003"
+    ],
+    "num_ordini": 10,
+    "righe_per_ordine": 50,
+    "cond_pagamento": "11",
+    "cod_tipo_doc": 88,
+    "data_da": "2027-01-01",
+    "data_a": "2027-12-31",
+    "qta_min": 10,
+    "qta_max": 100,
+    "prezzo_min": 1,
+    "prezzo_max": 100
+  },
+  "gruppo": null,
+  "anno": null,
+  "timeout_secondi": 600,
+  "creato": "2026-11-20T16:14:35+01:00",
+  "aggiornato": "2026-12-04T09:00:00+01:00"
+}

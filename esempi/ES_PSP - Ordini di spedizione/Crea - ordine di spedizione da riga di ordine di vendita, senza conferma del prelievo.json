@@ -1,0 +1,14 @@
+{
+  "Parametri": {
+    "CodTipoDoc": 1,
+    "CodCliFor": 1611733,
+    "TipoAnagrafica": 1,
+    "Righe": [
+      {
+        "GruppoDocRigaDaEvad": "ORV",
+        "RiferimRigaDaEvadere": "0005880630001",
+        "QtaDaSpedire": 1
+      }
+    ]
+  }
+}

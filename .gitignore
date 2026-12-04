@@ -1,0 +1,15 @@
+# Segreti e configurazione locale
+.env
+.env.*
+!.env.example
+
+# Ambiente Python
+.venv/
+__pycache__/
+*.pyc
+
+# File generati dalle esecuzioni
+output/
+
+# Programmi eliminati
+programmi/_eliminati/

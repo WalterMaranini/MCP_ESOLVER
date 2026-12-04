@@ -1,0 +1,13 @@
+{
+  "descrizione": "Emette i documenti di trasporto per gli ordini di spedizione preparati e produce il riepilogo su Excel.",
+  "parametri": {
+    "nome_file_ordini": "OrdiniSpedizioneGenerati",
+    "nome_report": "DDTGenerati",
+    "cod_tipo_doc": 88
+  },
+  "gruppo": null,
+  "anno": null,
+  "timeout_secondi": 300,
+  "creato": "2026-12-03T16:45:00+01:00",
+  "aggiornato": "2026-12-04T09:00:00+01:00"
+}

@@ -1,0 +1,39 @@
+{
+  "Parametri": {
+    "CodTipoDoc": 88,
+    "TipoAnagrafica": 1,
+    "CodCliFor": 1611733,
+    "CodAgente1": 90002861,
+    "PercProvvigione1": 5.5,
+    "RestituisciDocumento": 1,
+    "Righe": [
+      {
+        "TipoRiga": 1,
+        "CodArt": "PF001",
+        "DesArt": "Descrizione Articolo",
+        "QtaDaImputare": 100,
+        "DataConsegnaRich": "2027-01-15",
+        "Prezzo": 14,
+        "PercSconto1": 1,
+        "PercSconto2": 2,
+        "PercSconto3": 3
+      },
+      {
+        "TipoRiga": 1,
+        "CodArt": "PF224",
+        "VarianteArt": "42;GIALLO",
+        "DesArt": "Descrizione Articolo",
+        "QtaDaImputare": 120,
+        "DataConsegnaRich": "2027-01-17",
+        "Prezzo": 14,
+        "PercSconto1": 1,
+        "PercSconto2": 2,
+        "PercSconto3": 3
+      },
+      {
+        "TipoRiga": 20,
+        "DesArt": "Riga descrittiva"
+      }
+    ]
+  }
+}

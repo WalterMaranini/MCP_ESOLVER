@@ -1,0 +1,15 @@
+{
+  "descrizione": "Assegna la merce disponibile in magazzino agli ordini dei clienti aperti, in base alla data di consegna, e prepara il piano di spedizione su Excel da confermare.",
+  "parametri": {
+    "prefisso_articoli": "MCP_",
+    "articoli": [],
+    "magazzini": [],
+    "nome_file": "PianoDiSpedizione",
+    "solo_elenco_articoli": false
+  },
+  "gruppo": null,
+  "anno": null,
+  "timeout_secondi": 300,
+  "creato": "2026-11-20T16:26:55+01:00",
+  "aggiornato": "2026-12-04T09:00:00+01:00"
+}

@@ -1,0 +1,15 @@
+{
+  "descrizione": "Trasforma le righe confermate nel piano di spedizione in ordini di spedizione per cliente, pronti per il prelievo, e produce il riepilogo su Excel.",
+  "parametri": {
+    "cod_tipo_doc": 1,
+    "rilascia": true,
+    "conferma_prelievo": true,
+    "nome_file": "PianoDiSpedizione",
+    "nome_report": "OrdiniSpedizioneGenerati"
+  },
+  "gruppo": null,
+  "anno": null,
+  "timeout_secondi": null,
+  "creato": "2026-11-20T16:37:35+01:00",
+  "aggiornato": "2026-12-04T09:00:00+01:00"
+}

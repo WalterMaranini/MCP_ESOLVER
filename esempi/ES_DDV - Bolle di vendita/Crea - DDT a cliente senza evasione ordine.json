@@ -1,0 +1,95 @@
+{
+  "Parametri": {
+    "CodTipoDoc": 88,
+    "TipoAnagrafica": 1,
+    "CodCliFor": 14176052,
+    "AnagrSpedTipo": 1,
+    "AnagrSpedCod": 14176052,
+    "CliForRagSoc1": "Cliente A",
+    "DatiSpedRagSoc1": "Cliente A",
+    "CliForIndir1": "Corso Torino 0",
+    "DatiSpedIndir1": "Corso Torino 0",
+    "CliForLocalita1": "TORINO",
+    "CliForProv": "TO",
+    "CliForCap": "10100",
+    "DatiSpedLocalita1": "TORINO",
+    "DatiSpedProv": "TO",
+    "SpedCodStatoUe": "IT",
+    "DatiSpedCap": "10100",
+    "CodAgente1": 90002861,
+    "RuoloAgente1": 1,
+    "PercProvvigione1": 10.0,
+    "GruppoDocumentoDer": "FTV",
+    "CodDivisione": 1,
+    "CodValuta": "EUR",
+    "CodCentroImputazione": 1,
+    "EseguiAddebitiAuto": 1,
+    "ListinoDataRif": "2026-11-24",
+    "CodListinoPrioritario": "VEN_1",
+    "CodCondizPagamento": "12",
+    "AnagrFattCod": 14176052,
+    "CodPorto": "P01",
+    "DesPorto": "Porto Franco",
+    "CodTrasportoMezzo": "T1",
+    "DesTrasportoMezzo": "Trasportatore",
+    "CodCausaleTrasporto": "VEN",
+    "DesCausaleTrasporto": "Vendita di beni",
+    "DatiIndDataPeriodoDa": "2026-11-24",
+    "DatiIndDataPeriodoA": "2026-11-24",
+    "Vettori": [
+      {
+        "NumProgrVett": 1,
+        "CodVettore": 90085445,
+        "RagSoc1": "DHL EXPRESS (ITALY) S.R.L.",
+        "Indir": "Via Lombardia 2/A",
+        "Localita": "PESCHIERA BORROMEO",
+        "Localita2": "San Bovio",
+        "Provincia": "MI",
+        "Cap": "20068",
+        "CodStato": "IT",
+        "PartitaIva": "04209680158"
+      },
+      {
+        "NumProgrVett": 2,
+        "CodVettore": 90085446,
+        "RagSoc1": "BRT S.P.A.",
+        "Indir": "Piazzale Luigi Cadorna 4",
+        "Localita": "MILANO",
+        "Provincia": "MI",
+        "Cap": "20123",
+        "CodStato": "IT",
+        "PartitaIva": "04507990150"
+      }
+    ],
+    "Righe": [
+      {
+        "TipoRiga": 1,
+        "CodArt": "MCP_001",
+        "DesArt": "Articolo base, PZ",
+        "UdmDaImputare": "PZ",
+        "QtaDaImputare": 10,
+        "Quantita": 10,
+        "QtaUmMag": 10,
+        "UnitaMisura": "PZ",
+        "Prezzo": 10,
+        "CodMagPrincipale": "STOC",
+        "Agenti": [
+          {
+            "CodAgente": 90002861,
+            "RuoloAgente": 1,
+            "ProvvigioneVariata": 1,
+            "PercProvvigione": 10.0
+          }
+        ]
+      }
+    ],
+    "ParametriStampa": {
+      "TipoSalvataggio": 2,
+      "StpEmissione": 0,
+      "EmailEmissione": 0,
+      "EspEmissione": 0,
+      "Archiviazione": 0
+    },
+    "RestituisciDocumento": 1
+  }
+}

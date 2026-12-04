@@ -1,0 +1,15 @@
+{
+  "Parametri": {
+    "CodTipoDoc": 88,
+    "TipoAnagrafica": 1,
+    "CodCliFor": 90085260,
+    "Righe": [
+      {
+        "CodArt": "MCP_001",
+        "VarianteArt": "",
+        "GruppoDocRigaDaEvad": "PSP",
+        "RiferimRigaDaEvadere": "0005893450001"
+      }
+    ]
+  }
+}

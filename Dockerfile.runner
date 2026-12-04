@@ -1,0 +1,25 @@
+# Immagine usa-e-getta per il codice eseguito dal tool `esegui_python`.
+# Build:  docker build -f Dockerfile.runner -t esolver-runner .
+# Uso:    in .env imposta ESOLVER_DOCKER_IMAGE=esolver-runner
+FROM python:3.13-slim
+
+# Certificati radice aggiuntivi (es. ispezione TLS aziendale Akamai): ogni file .crt
+# in certs/ viene aggiunto al trust store di sistema, usato da pip e da requests.
+COPY certs/*.crt /usr/local/share/ca-certificates/
+RUN update-ca-certificates
+ENV SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt \
+    REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt \
+    PIP_CERT=/etc/ssl/certs/ca-certificates.crt
+
+# librerie per analisi dati e grafici
+RUN pip install --no-cache-dir "requests>=2.31" "matplotlib>=3.8" "numpy>=2.0" \
+    "pandas>=2.2" "seaborn>=0.13" "plotly>=5.24" "openpyxl>=3.1"
+
+COPY esolver_client.py esolver_runner.py /app/
+
+RUN useradd -u 10001 -M -s /usr/sbin/nologin runner
+USER runner
+
+ENV MPLCONFIGDIR=/tmp \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1

@@ -1,0 +1,18 @@
+{
+  "descrizione": "Confronta il fabbisogno degli articoli negli ordini dei clienti con la giacenza disponibile e gli approvvigionamenti in corso, e propone gli approvvigionamenti necessari, con sintesi e pegging su Excel.",
+  "parametri": {
+    "prefisso_articoli": "",
+    "articoli": [],
+    "magazzini": [],
+    "lead_time_giorni": 0,
+    "lead_time_articoli": {},
+    "raggruppamento": "settimana",
+    "includi_approvvigionamenti_in_corso": true,
+    "nome_file": "MRP"
+  },
+  "gruppo": null,
+  "anno": null,
+  "timeout_secondi": 300,
+  "creato": "2026-12-04T10:30:00+01:00",
+  "aggiornato": "2026-12-04T11:40:00+01:00"
+}
